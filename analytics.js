@@ -13,7 +13,7 @@
   const ANALYTICS_CONFIG = {
     gtmId: 'GTM-PF8GBFRN',       // Google Tag Manager activo
     ga4Id: 'G-XXXXXXXXXX',       // Opcional si no cargas GA4 desde GTM
-    clarityId: 'CLARITY_ID',     // Ejemplo: 'p8x9y2z1ab' (también puedes cargarlo desde GTM)
+    clarityId: 'zmfjegg4vo',     // Microsoft Clarity activo
     debug: false                 // Cambia a true para ver eventos en la consola del navegador
   };
 
