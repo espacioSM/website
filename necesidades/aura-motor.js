@@ -517,12 +517,16 @@ async function enviar() {
       persistir();
       aviso.className = "aviso ok";
       aviso.textContent = "Guardado en la hoja del despacho.";
+      const elEstado = $("#programa-estado-valor");
+      if (elEstado) elEstado.textContent = "Guardado";
     } else {
       throw new Error(texto.trim());
     }
   } catch (err) {
     estado.sincronizado = false;
     persistir();
+    const elEstado = $("#programa-estado-valor");
+    if (elEstado) elEstado.textContent = "Sin guardar";
     aviso.className = "aviso error";
     aviso.innerHTML = "";
     const p = document.createElement("p");
@@ -684,7 +688,7 @@ function renderPrograma() {
   html += "<div><span>Área estimada</span><strong>≈ " + p.total + " m²</strong></div>";
   html += "<div><span>Recámaras</span><strong>" + p.nRec + "</strong></div>";
   html += "<div><span>Usuarios</span><strong>" + p.usuarios + "</strong></div>";
-  html += "<div><span>Estado</span><strong>" + (estado.sincronizado ? "Guardado" : "Sin guardar") + "</strong></div>";
+  html += "<div><span>Estado</span><strong id='programa-estado-valor'>" + (estado.sincronizado ? "Guardado" : "Sin guardar") + "</strong></div>";
   html += "</div>";
 
   html += "<h2>Cuadro de áreas</h2><table class='tabla'><tbody>";
