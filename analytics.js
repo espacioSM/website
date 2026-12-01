@@ -11,8 +11,9 @@
   'use strict';
 
   const ANALYTICS_CONFIG = {
-    ga4Id: 'G-XXXXXXXXXX',       // Ejemplo: 'G-ABC123DEF4'
-    clarityId: 'CLARITY_ID',     // Ejemplo: 'p8x9y2z1ab'
+    gtmId: 'GTM-PF8GBFRN',       // Google Tag Manager activo
+    ga4Id: 'G-XXXXXXXXXX',       // Opcional si no cargas GA4 desde GTM
+    clarityId: 'CLARITY_ID',     // Ejemplo: 'p8x9y2z1ab' (también puedes cargarlo desde GTM)
     debug: false                 // Cambia a true para ver eventos en la consola del navegador
   };
 
@@ -22,12 +23,28 @@
   }
   window.gtag = window.gtag || gtag;
 
+  const isGtmConfigured =
+    ANALYTICS_CONFIG.gtmId && ANALYTICS_CONFIG.gtmId.startsWith('GTM-');
   const isGa4Configured =
     ANALYTICS_CONFIG.ga4Id && !ANALYTICS_CONFIG.ga4Id.includes('XXXX');
   const isClarityConfigured =
     ANALYTICS_CONFIG.clarityId && ANALYTICS_CONFIG.clarityId !== 'CLARITY_ID';
 
-  // --- 1. Cargar Google Analytics 4 ---
+  // --- 0. Cargar Google Tag Manager (GTM) ---
+  if (isGtmConfigured) {
+    window.dataLayer.push({
+      'gtm.start': new Date().getTime(),
+      event: 'gtm.js'
+    });
+    const gtmScript = document.createElement('script');
+    gtmScript.async = true;
+    gtmScript.src =
+      'https://www.googletagmanager.com/gtm.js?id=' +
+      encodeURIComponent(ANALYTICS_CONFIG.gtmId);
+    document.head.appendChild(gtmScript);
+  }
+
+  // --- 1. Cargar Google Analytics 4 (directo, si no viene de GTM) ---
   if (isGa4Configured) {
     const gaScript = document.createElement('script');
     gaScript.async = true;
@@ -71,6 +88,10 @@
 
     if (ANALYTICS_CONFIG.debug) {
       console.log('[espacioSM Analytics]', eventName, payload);
+    }
+
+    if (isGtmConfigured) {
+      window.dataLayer.push(Object.assign({ event: eventName }, payload));
     }
 
     if (isGa4Configured && typeof window.gtag === 'function') {
