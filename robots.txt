@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /_archivo_borradores/
+Disallow: /necesidades/
 
 Sitemap: https://espaciosm.art/sitemap.xml
